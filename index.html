@@ -48,7 +48,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
         .welcome-splash.hidden {
@@ -65,7 +65,7 @@
             border: 3px solid var(--red-primary);
             box-shadow: 0 0 35px var(--red-glow);
             margin-bottom: 18px;
-            animation: pulseScale 1.4s ease-in-out infinite alternate;
+            animation: pulseScale 1.2s ease-in-out infinite alternate;
             background-color: #141418;
         }
 
@@ -83,6 +83,31 @@
             color: var(--text-muted);
             font-size: 15px;
             margin-top: 6px;
+        }
+
+        /* شريط التحميل */
+        .loader-track {
+            width: 190px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 22px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .loader-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #991b1b, #e50914, #f87171);
+            border-radius: 999px;
+            box-shadow: 0 0 12px var(--red-glow);
+            animation: fillLoader 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fillLoader {
+            0% { width: 0%; }
+            100% { width: 100%; }
         }
 
         @keyframes pulseScale {
@@ -210,13 +235,16 @@
 
     <!-- شاشة الترحيب -->
     <div class="welcome-splash" id="welcomeSplash">
-        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="splash-logo">
+        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="splash-logo" decoding="async">
         <div class="splash-title">ZooM&MoviE</div>
         <div class="splash-sub">أهلاً وسهلاً بكم</div>
+        <div class="loader-track">
+            <div class="loader-fill"></div>
+        </div>
     </div>
 
     <div class="container">
-        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="brand-logo-img">
+        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="brand-logo-img" decoding="async">
         <h1 class="brand-title">ZooM&MoviE</h1>
         <p class="brand-subtitle">أهلاً بكم في المنصة الرسمية لـ ZooM&MoviE</p>
 
@@ -255,12 +283,11 @@
     </div>
 
     <script>
-        // إخفاء شاشة الترحيب تلقائياً بعد 1.8 ثانية
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('welcomeSplash').classList.add('hidden');
-            }, 1800);
-        });
+        // إخفاء شاشة الترحيب تلقائياً بعد 2.5 ثانية بالضبط دون انتظار تحميل الصور
+        setTimeout(() => {
+            const splash = document.getElementById('welcomeSplash');
+            if (splash) splash.classList.add('hidden');
+        }, 2500);
     </script>
 
 </body>
