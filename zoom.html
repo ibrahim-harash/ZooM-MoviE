@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooM&MoviE | الروابط الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #070709;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(229, 9, 20, 0.22);
+            --red-primary: #e50914;
+            --red-glow: rgba(229, 9, 20, 0.45);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(229, 9, 20, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(153, 27, 27, 0.14) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        /* شاشة الترحيب */
+        .welcome-splash {
+            position: fixed;
+            inset: 0;
+            background: #070709;
+            background-image: radial-gradient(circle at center, rgba(229, 9, 20, 0.18) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .welcome-splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-logo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--red-primary);
+            box-shadow: 0 0 35px var(--red-glow);
+            margin-bottom: 18px;
+            animation: pulseScale 1.4s ease-in-out infinite alternate;
+            background-color: #141418;
+        }
+
+        .splash-title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #f87171, #e50914);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+            direction: ltr;
+        }
+
+        .splash-sub {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        @keyframes pulseScale {
+            from { transform: scale(0.95); }
+            to { transform: scale(1.04); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(15, 15, 20, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 38px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 30px rgba(229, 9, 20, 0.08);
+            text-align: center;
+        }
+
+        .brand-logo-img {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 3px solid var(--red-primary);
+            box-shadow: 0 10px 28px var(--red-glow);
+            background-color: #141418;
+        }
+
+        .brand-title {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #fca5a5, #e50914);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            direction: ltr;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(229, 9, 20, 0.1);
+            border-color: var(--red-primary);
+            box-shadow: 0 10px 25px -5px rgba(229, 9, 20, 0.28);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            background: rgba(229, 9, 20, 0.14);
+            color: #ef4444;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover .icon-box {
+            background: var(--red-primary);
+            color: #ffffff;
+        }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .link-btn:hover .arrow-icon {
+            transform: translateX(-5px);
+            color: #ef4444;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الترحيب -->
+    <div class="welcome-splash" id="welcomeSplash">
+        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="splash-logo">
+        <div class="splash-title">ZooM&MoviE</div>
+        <div class="splash-sub">أهلاً وسهلاً بكم</div>
+    </div>
+
+    <div class="container">
+        <img src="zoom.jpg" alt="شعار ZooM&MoviE" class="brand-logo-img">
+        <h1 class="brand-title">ZooM&MoviE</h1>
+        <p class="brand-subtitle">أهلاً بكم في المنصة الرسمية لـ ZooM&MoviE</p>
+
+        <div class="links-list">
+            <!-- 1. فيسبوك -->
+            <a href="https://www.facebook.com/ZooM.sami1" target="_blank" class="link-btn fb">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <span>صفحة الفيسبوك</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 2. إنستغرام -->
+            <a href="https://www.instagram.com/zoom.movie.tv?avpt=dGI4ZDBoaTZocnNy" target="_blank" class="link-btn insta">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <span>حساب الإنستغرام</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 3. تلغرام -->
+            <a href="https://t.me/Zo007755" target="_blank" class="link-btn telegram">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-telegram-plane"></i></div>
+                    <span>قناة التلغرام</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+        </div>
+
+        <div class="footer">
+            جميع الحقوق محفوظة © ZooM&MoviE
+        </div>
+    </div>
+
+    <script>
+        // إخفاء شاشة الترحيب تلقائياً بعد 1.8 ثانية
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('welcomeSplash').classList.add('hidden');
+            }, 1800);
+        });
+    </script>
+
+</body>
+</html>
